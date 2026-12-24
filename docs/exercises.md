@@ -97,6 +97,13 @@
 2. 如果雷达观测时间为 20 ms，速度分辨率是多少？
 3. 能否区分速度为 110 km/h 和 108 km/h 的两个目标？
 
+<div class="mm-quiz" data-id="ex2_fd" data-answer="15.4" data-tol="0.03" data-hint="使用 f_d = 2 v_r f_0 / c，注意换算为 kHz">
+  <strong>⚡ 快速自测（第 1 问）：</strong>多普勒频移 $f_d$ =
+  <input type="number" step="0.1" placeholder="输入数值"> kHz
+  <button type="button">验证答案</button>
+  <div class="mm-quiz-msg"></div>
+</div>
+
 ??? success "解答过程"
     **第 1 问：多普勒频移**
     
@@ -151,6 +158,13 @@
 2. 设计合适的 Chirp 时间
 3. 计算所需的采样率
 4. 设计 Frame 结构（Chirp 数量）以满足速度要求
+
+<div class="mm-quiz" data-id="ex3_bw" data-answer="1.5" data-tol="0.03" data-hint="由 ΔR = c / (2B) 反推 B，单位 GHz">
+  <strong>⚡ 快速自测（带宽）：</strong>所需扫频带宽 $B$ =
+  <input type="number" step="0.1" placeholder="输入数值"> GHz
+  <button type="button">验证答案</button>
+  <div class="mm-quiz-msg"></div>
+</div>
 
 ??? success "解答过程"
     **第 1 问：信号带宽**
