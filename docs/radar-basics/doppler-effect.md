@@ -454,3 +454,6 @@ $$
 1. Richards, M. A. (2014). *Fundamentals of Radar Signal Processing*. McGraw-Hill.
 2. Chen, V. C. (2019). *The Micro-Doppler Effect in Radar*. Artech House.
 3. Skolnik, M. I. (2008). *Radar Handbook*. McGraw-Hill.
+
+!!! tip "🎮 实时交互验证"
+    [🌊 动手调参：在互动游乐场实时模拟多普勒频移与速度分辨率](../interactive-playground.md#3){ .md-button .md-button--primary }

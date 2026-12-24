@@ -691,3 +691,6 @@ rlFrameCfg_t frameCfg = {
 1. Rohling, H. (2014). "Radar CFAR Thresholding in Clutter and Multiple Target Situations". *IEEE Transactions on Aerospace and Electronic Systems*.
 2. Texas Instruments. (2017). *mmWave Radar Sensors*. Application Report.
 3. Patole, S. M., et al. (2017). "Automotive Radars: A Review of Signal Processing Techniques". *IEEE Signal Processing Magazine*.
+
+!!! tip "🎮 实时交互验证"
+    [🎯 动手调参：在互动游乐场实时绘制 FMCW Chirp 波形与拍频](../interactive-playground.md#1){ .md-button .md-button--primary }

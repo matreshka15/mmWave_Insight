@@ -825,3 +825,6 @@ grid on;
     <p style="color: white; margin: 10px 0;">下一章我们将探讨如何从 Range-Doppler Map 中提取目标信息！</p>
     <a href="target-detection.md" style="display: inline-block; margin-top: 10px; padding: 10px 30px; background: white; color: #667eea; text-decoration: none; border-radius: 5px; font-weight: bold;">开始学习 →</a>
 </div>
+
+!!! tip "🎮 实时交互验证"
+    [📡 动手调参：在互动游乐场体验 128 点实时 FFT 与窗函数对比](../interactive-playground.md#4){ .md-button .md-button--primary }

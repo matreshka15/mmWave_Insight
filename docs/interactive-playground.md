@@ -352,7 +352,21 @@ graph LR
 !!! tip "学习目标"
     理解影响测距精度的各种因素，优化系统设计
 
-### 📊 精度影响因素
+### 📊 精度影响因素（实时 CRLB 精度下界计算）
+
+<div class="mm-widget" data-mm-widget="accuracy">
+  <div class="mm-controls">
+    <div class="mm-ctrl"><label>扫频带宽 B <span data-v="B">2.0 GHz</span></label><input type="range" data-k="B" min="0.5" max="4.0" step="0.1" value="2.0"></div>
+    <div class="mm-ctrl"><label>信噪比 SNR <span data-v="snr">20 dB</span></label><input type="range" data-k="snr" min="5" max="40" step="1" value="20"></div>
+  </div>
+  <div class="mm-metrics">
+    <div class="mm-metric"><div class="mm-metric-k">理论距离分辨率 ΔR</div><div class="mm-metric-v" data-out="dR">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">理论测距精度 σ_R (CRLB)</div><div class="mm-metric-v" data-out="sigma">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">精度相对分辨率增益</div><div class="mm-metric-v" data-out="gain">-</div></div>
+  </div>
+  <canvas class="mm-canvas" aria-label="不同信噪比下理论测距精度对比图"></canvas>
+</div>
+
 
 <div class="accuracy-section" markdown>
 
@@ -417,7 +431,25 @@ graph TD
 !!! tip "实用工具"
     快速计算常用的雷达参数
 
-### ⚡ 速查计算器
+### ⚡ 速查计算器（全参数四合一实时联动）
+
+<div class="mm-widget" data-mm-widget="toolbox">
+  <div class="mm-controls">
+    <div class="mm-ctrl"><label>载频 f₀ (GHz)</label><input type="number" data-k="f0" value="77" step="1" min="1" max="300"></div>
+    <div class="mm-ctrl"><label>带宽 B (GHz)</label><input type="number" data-k="B" value="2.0" step="0.1" min="0.1" max="10"></div>
+    <div class="mm-ctrl"><label>Chirp 时间 Tc (μs)</label><input type="number" data-k="Tc" value="60" step="5" min="5" max="500"></div>
+    <div class="mm-ctrl"><label>帧积累时间 Tf (ms)</label><input type="number" data-k="Tf" value="20" step="5" min="1" max="200"></div>
+    <div class="mm-ctrl"><label>复采样率 fs (Msps)</label><input type="number" data-k="fs" value="10" step="1" min="1" max="50"></div>
+  </div>
+  <div class="mm-metrics">
+    <div class="mm-metric"><div class="mm-metric-k">雷达波长 λ</div><div class="mm-metric-v" data-out="lam">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">距离分辨率 ΔR</div><div class="mm-metric-v" data-out="dR">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">速度分辨率 Δv</div><div class="mm-metric-v" data-out="dv">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">最大测距 R_max</div><div class="mm-metric-v" data-out="rmax">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">最大不模糊速度</div><div class="mm-metric-v" data-out="vmax">-</div></div>
+  </div>
+</div>
+
 
 === "波长计算"
 

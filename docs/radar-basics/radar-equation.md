@@ -640,3 +640,6 @@ if __name__ == "__main__":
 | [1] | Skolnik, M. I. (2008). *Radar Handbook* (3rd ed.). McGraw-Hill. | 经典雷达参考书 |
 | [2] | Richards, M. A. (2014). *Fundamentals of Radar Signal Processing* (2nd ed.). McGraw-Hill. | 信号处理权威教材 |
 | [3] | Mahafza, B. R. (2013). *Radar Systems Analysis and Design Using MATLAB* (3rd ed.). CRC Press. | 实用工程设计指南 |
+
+!!! tip "🎮 实时交互验证"
+    [📐 动手调参：在互动游乐场实时计算最大探测距离 $R_{\max}$](../interactive-playground.md#2){ .md-button .md-button--primary }

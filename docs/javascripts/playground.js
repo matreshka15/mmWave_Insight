@@ -471,6 +471,123 @@
     ctx.fillText("频率索引 Bin (0 ~ 63，强目标 f1=" + f1.toFixed(1) + "，弱目标 f2=" + f2.toFixed(1) + ")", padL, h - 8);
   }
 
+
+  // ---- 3.6 测距精度分析器（CRLB 理论精度下界 + SNR 对比） ----
+  function initAccuracySim(root) {
+    if (root.dataset.mmBound) return;
+    root.dataset.mmBound = "1";
+
+    const q = (sel) => root.querySelector(sel);
+    const inB = q('[data-k="B"]');
+    const inSnr = q('[data-k="snr"]');
+    const canvas = q("canvas");
+
+    function calcSigmaCm(B_GHz, snr_dB) {
+      const dR_cm = (C / (2 * B_GHz * 1e9)) * 100;
+      const snrLin = Math.pow(10, snr_dB / 10);
+      return dR_cm / Math.sqrt(2 * snrLin);
+    }
+
+    function update() {
+      const B = parseFloat(inB.value);
+      const snr = parseFloat(inSnr.value);
+      q('[data-v="B"]').textContent = B.toFixed(1) + " GHz";
+      q('[data-v="snr"]').textContent = snr.toFixed(0) + " dB";
+
+      const dR_cm = (C / (2 * B * 1e9)) * 100;
+      const sigma_cm = calcSigmaCm(B, snr);
+      q('[data-out="dR"]').textContent = dR_cm.toFixed(2) + " cm";
+      q('[data-out="sigma"]').textContent =
+        sigma_cm < 1 ? (sigma_cm * 10).toFixed(2) + " mm" : sigma_cm.toFixed(2) + " cm";
+      q('[data-out="gain"]').textContent = (dR_cm / sigma_cm).toFixed(1) + "× 优于分辨率";
+
+      if (canvas) {
+        const items = [
+          { name: "SNR = 10 dB", val: calcSigmaCm(B, 10) },
+          { name: "SNR = 15 dB", val: calcSigmaCm(B, 15) },
+          { name: "当前 (" + snr + " dB)", val: sigma_cm },
+          { name: "SNR = 30 dB", val: calcSigmaCm(B, 30) },
+        ];
+        drawAccBarCanvas(canvas, items);
+      }
+    }
+
+    [inB, inSnr].forEach((el) => el && el.addEventListener("input", update));
+    root._mmRedraw = update;
+    update();
+  }
+
+  function drawAccBarCanvas(canvas, items) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 560;
+    const h = 165;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const c = themeColors();
+    ctx.fillStyle = c.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const maxVal = Math.max(...items.map((x) => x.val), 0.1);
+    const padL = 115, padR = 76, padT = 16, rowH = 34;
+
+    items.forEach((item, idx) => {
+      const y = padT + idx * rowH;
+      const barW = Math.max(4, ((w - padL - padR) * item.val) / maxVal);
+      ctx.fillStyle = c.text;
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.fillText(item.name, 10, y + 16);
+
+      ctx.fillStyle = c.bar[idx % c.bar.length];
+      ctx.fillRect(padL, y + 4, barW, 18);
+
+      ctx.fillStyle = c.text;
+      ctx.font = "bold 12px system-ui, sans-serif";
+      const lbl = item.val < 1 ? (item.val * 10).toFixed(2) + " mm" : item.val.toFixed(2) + " cm";
+      ctx.fillText("±" + lbl, padL + barW + 8, y + 17);
+    });
+  }
+
+  // ---- 3.7 快速计算工具箱（全参数四合一实时联动） ----
+  function initToolboxSim(root) {
+    if (root.dataset.mmBound) return;
+    root.dataset.mmBound = "1";
+
+    const q = (sel) => root.querySelector(sel);
+    const inF0 = q('[data-k="f0"]');
+    const inB = q('[data-k="B"]');
+    const inTc = q('[data-k="Tc"]');
+    const inTf = q('[data-k="Tf"]');
+    const inFs = q('[data-k="fs"]');
+
+    function update() {
+      const f0 = Math.max(1, parseFloat(inF0.value) || 77); // GHz
+      const B = Math.max(0.05, parseFloat(inB.value) || 4); // GHz
+      const Tc = Math.max(1, parseFloat(inTc.value) || 60); // us
+      const Tf = Math.max(1, parseFloat(inTf.value) || 20); // ms
+      const fs = Math.max(0.5, parseFloat(inFs.value) || 10); // Msps
+
+      const lam_mm = (C / (f0 * 1e9)) * 1000;
+      const dR_cm = (C / (2 * B * 1e9)) * 100;
+      const dv = (lam_mm * 1e-3) / (2 * Tf * 1e-3);
+      const S = (B * 1e9) / (Tc * 1e-6);
+      const rMax_m = (C * (fs * 1e6)) / (2 * S); // 复采样上限
+      const vMax = (lam_mm * 1e-3) / (4 * Tc * 1e-6);
+
+      q('[data-out="lam"]').textContent = lam_mm.toFixed(2) + " mm";
+      q('[data-out="dR"]').textContent = dR_cm.toFixed(2) + " cm";
+      q('[data-out="dv"]').textContent = dv.toFixed(3) + " m/s";
+      q('[data-out="rmax"]').textContent = rMax_m.toFixed(1) + " m";
+      q('[data-out="vmax"]').textContent = "±" + vMax.toFixed(1) + " m/s";
+    }
+
+    [inF0, inB, inTc, inTf, inFs].forEach((el) => el && el.addEventListener("input", update));
+    root._mmRedraw = update;
+    update();
+  }
+
   // ---- 4. 练习题即时判分器 + 进度持久化 ----
   const QUIZ_KEY = "mmwave_quiz_done_v1";
   function loadDone() {
@@ -525,7 +642,19 @@
         const done = loadDone();
         done[id] = true;
         saveDone(done);
+        document.querySelectorAll(".mm-quiz-reset").forEach((btn) => {
+      if (btn.dataset.mmBound) return;
+      btn.dataset.mmBound = "1";
+      btn.addEventListener("click", () => {
+        saveDone({});
+        document.querySelectorAll(".mm-quiz .mm-quiz-msg").forEach((m) => {
+          m.textContent = "";
+          m.className = "mm-quiz-msg";
+        });
         updateProgressBar();
+      });
+    });
+    updateProgressBar();
       } else {
         msg.className = "mm-quiz-msg mm-err";
         msg.textContent = "❌ 偏差较大。" + (hint ? "提示：" + hint : "请检查公式和单位换算。");
@@ -543,6 +672,8 @@
     document.querySelectorAll('[data-mm-widget="radar-eq"]').forEach(initRadarEqSim);
     document.querySelectorAll('[data-mm-widget="doppler"]').forEach(initDopplerSim);
     document.querySelectorAll('[data-mm-widget="fft"]').forEach(initFftSim);
+    document.querySelectorAll('[data-mm-widget="accuracy"]').forEach(initAccuracySim);
+    document.querySelectorAll('[data-mm-widget="toolbox"]').forEach(initToolboxSim);
     document.querySelectorAll(".mm-quiz").forEach(initQuiz);
     updateProgressBar();
   }

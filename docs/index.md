@@ -8,6 +8,12 @@
 
 ---
 
+<div align="center" markdown>
+
+[🎮 立即体验互动游乐场](interactive-playground.md){ .md-button .md-button--primary } [📝 开始互动自测](exercises.md){ .md-button }
+
+</div>
+
 ## 👋 欢迎来到 mmWave Insight
 
 !!! info "关于本平台"

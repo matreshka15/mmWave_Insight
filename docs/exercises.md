@@ -1,7 +1,10 @@
 # 📝 互动练习与案例
 
 <div class="mm-quiz-progress">
-  <div class="mm-quiz-progress-text">自测进度：0 / 5 题已通过 (0%)</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+    <div class="mm-quiz-progress-text">自测进度：0 / 7 题已通过 (0%)</div>
+    <button type="button" class="mm-quiz-reset" style="padding:0.2rem 0.6rem;border-radius:6px;border:1px solid rgba(63,81,181,0.35);background:transparent;color:inherit;font-size:0.78rem;cursor:pointer;">重置进度</button>
+  </div>
   <div class="mm-quiz-progress-bar"><div class="mm-quiz-progress-fill"></div></div>
 </div>
 
@@ -261,6 +264,20 @@
     - 前车 1：120 - 110 = 10 km/h 接近
     - 前车 2：120 - 125 = -5 km/h 远离
     - 大卡车：120 - 90 = 30 km/h 接近
+
+<div class="mm-quiz" data-id="ex6_acc_fbeat" data-answer="22.2" data-tol="0.03" data-hint="使用 f_beat = 2SR/c，S = 66.67 MHz/μs，R = 50 m，注意单位为 MHz">
+  <strong>⚡ ACC 综合自测 1：</strong>前车 1（50 m）的拍频 $f_{\text{beat}}$ ≈
+  <input type="number" step="0.1" placeholder="输入数值"> MHz
+  <button type="button">验证答案</button>
+  <div class="mm-quiz-msg"></div>
+</div>
+
+<div class="mm-quiz" data-id="ex7_acc_dr" data-answer="3.75" data-tol="0.03" data-hint="使用 ΔR = c / (2B)，B = 4 GHz，换算为 cm">
+  <strong>⚡ ACC 综合自测 2：</strong>4 GHz 带宽下的距离分辨率 $\Delta R$ =
+  <input type="number" step="0.05" placeholder="输入数值"> cm
+  <button type="button">验证答案</button>
+  <div class="mm-quiz-msg"></div>
+</div>
 
 ??? success "完整解答"
     **任务 1：拍频计算**
