@@ -328,13 +328,13 @@
 
 ---
 
-<div align="center">
+<div align="center" markdown>
 
 **🎉 完成所有练习了吗？**
 
 恭喜！你已经掌握了毫米波雷达的核心知识！
 
-[返回主页](../index.md){ .md-button .md-button--primary }
-[继续学习信号处理](../mmwave/signal-processing.md){ .md-button }
+[返回主页](index.md){ .md-button .md-button--primary }
+[继续学习信号处理](mmwave/signal-processing.md){ .md-button }
 
 </div>
