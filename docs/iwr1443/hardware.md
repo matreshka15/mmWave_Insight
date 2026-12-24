@@ -9,6 +9,52 @@
     ✅ **MIMO 雷达**: 3TX + 4RX 天线配置  
     ✅ **低功耗设计**: 适合电池供电应用
 
+### 📡 IWR1443 3TX × 4RX 虚拟阵列拓扑示意
+
+<div align="center" style="margin:1rem 0;">
+<svg viewBox="0 0 640 220" style="max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(63,81,181,0.22);background:var(--md-code-bg-color,#f8f9fc);" role="img" aria-label="TI IWR1443 3TX x 4RX 12 虚拟天线阵列拓扑">
+  <style>
+    .t-title { font: 700 13px system-ui, sans-serif; fill: currentColor; }
+    .t-sub   { font: 11px system-ui, sans-serif; fill: currentColor; opacity: 0.78; }
+    .tx      { fill: #3f51b5; }
+    .rx      { fill: #00897b; }
+    .va-az   { fill: #5c6bc0; }
+    .va-el   { fill: #ff7043; }
+  </style>
+  <!-- Physical Antennas -->
+  <text x="24" y="28" class="t-title">物理天线排布（3 TX + 4 RX）</text>
+  <rect x="24" y="50" width="28" height="28" rx="5" class="tx"/><text x="30" y="68" fill="#fff" font-size="11" font-weight="700">TX1</text>
+  <rect x="64" y="50" width="28" height="28" rx="5" class="tx"/><text x="70" y="68" fill="#fff" font-size="11" font-weight="700">TX3</text>
+  <rect x="44" y="90" width="28" height="28" rx="5" class="va-el"/><text x="50" y="108" fill="#fff" font-size="11" font-weight="700">TX2</text>
+  <text x="24" y="140" class="t-sub">TX2 俯仰偏移 λ/2</text>
+
+  <rect x="130" y="50" width="24" height="28" rx="5" class="rx"/><text x="134" y="68" fill="#fff" font-size="10" font-weight="700">R1</text>
+  <rect x="160" y="50" width="24" height="28" rx="5" class="rx"/><text x="164" y="68" fill="#fff" font-size="10" font-weight="700">R2</text>
+  <rect x="190" y="50" width="24" height="28" rx="5" class="rx"/><text x="194" y="68" fill="#fff" font-size="10" font-weight="700">R3</text>
+  <rect x="220" y="50" width="24" height="28" rx="5" class="rx"/><text x="224" y="68" fill="#fff" font-size="10" font-weight="700">R4</text>
+  <text x="130" y="98" class="t-sub">RX 间距 d = λ/2</text>
+
+  <!-- Arrow -->
+  <text x="272" y="96" class="t-title">TDM-MIMO ⟹</text>
+
+  <!-- Virtual Array -->
+  <text x="380" y="28" class="t-title">等效 12 元虚拟阵列（8 方位 + 4 俯仰）</text>
+  <!-- Top row: 4 elevation virtual channels (TX2 x 4RX) -->
+  <circle cx="440" cy="66" r="10" class="va-el"/><circle cx="468" cy="66" r="10" class="va-el"/>
+  <circle cx="496" cy="66" r="10" class="va-el"/><circle cx="524" cy="66" r="10" class="va-el"/>
+  <text x="546" y="70" class="t-sub">俯仰维 (4 通道)</text>
+  <!-- Bottom row: 8 azimuth virtual channels (TX1/TX3 x 4RX) -->
+  <circle cx="384" cy="108" r="10" class="va-az"/><circle cx="412" cy="108" r="10" class="va-az"/>
+  <circle cx="440" cy="108" r="10" class="va-az"/><circle cx="468" cy="108" r="10" class="va-az"/>
+  <circle cx="496" cy="108" r="10" class="va-az"/><circle cx="524" cy="108" r="10" class="va-az"/>
+  <circle cx="552" cy="108" r="10" class="va-az"/><circle cx="580" cy="108" r="10" class="va-az"/>
+  <text x="384" y="140" class="t-sub">方位维 8 通道均匀线阵（Δθ ≈ 14.3° @ 0°）</text>
+
+  <!-- Footer summary -->
+  <text x="24" y="196" class="t-sub">76–81 GHz FMCW · 3 TX / 4 RX · 硬件加速器 HWA + ARM Cortex-R4F · 无需外接外部 DSP 即可完成 3D 点云</text>
+</svg>
+</div>
+
 ## 芯片架构
 
 ### 系统框图
