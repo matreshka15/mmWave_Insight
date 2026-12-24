@@ -107,7 +107,7 @@ $$
 
 ## 📏 距离测量原理
 
-#![速度与距离耦合冲突示意](../images/fmcw/sdconflicts.png){ loading=lazy }
+![速度与距离耦合冲突示意](../images/fmcw/sdconflicts.png){ loading=lazy }
 
 ## 🎯 核心思想
 
