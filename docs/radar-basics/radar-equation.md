@@ -642,4 +642,4 @@ if __name__ == "__main__":
 | [3] | Mahafza, B. R. (2013). *Radar Systems Analysis and Design Using MATLAB* (3rd ed.). CRC Press. | 实用工程设计指南 |
 
 !!! tip "🎮 实时交互验证"
-    [📐 动手调参：在互动游乐场实时计算最大探测距离 $R_{\max}$](../interactive-playground.md#2){ .md-button .md-button--primary }
+    [📐 动手调参：在互动游乐场实时计算最大探测距离 $R_{\max}$](../interactive-playground.md#sim-radar-eq){ .md-button .md-button--primary }

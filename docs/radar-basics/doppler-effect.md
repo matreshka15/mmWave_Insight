@@ -456,4 +456,4 @@ $$
 3. Skolnik, M. I. (2008). *Radar Handbook*. McGraw-Hill.
 
 !!! tip "🎮 实时交互验证"
-    [🌊 动手调参：在互动游乐场实时模拟多普勒频移与速度分辨率](../interactive-playground.md#3){ .md-button .md-button--primary }
+    [🌊 动手调参：在互动游乐场实时模拟多普勒频移与速度分辨率](../interactive-playground.md#sim-doppler){ .md-button .md-button--primary }

@@ -827,4 +827,4 @@ grid on;
 </div>
 
 !!! tip "🎮 实时交互验证"
-    [📡 动手调参：在互动游乐场体验 128 点实时 FFT 与窗函数对比](../interactive-playground.md#4){ .md-button .md-button--primary }
+    [📡 动手调参：在互动游乐场体验 128 点实时 FFT 与窗函数对比](../interactive-playground.md#sim-fft){ .md-button .md-button--primary }
