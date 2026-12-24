@@ -4,6 +4,8 @@
 
 ## FMCW 雷达原理
 
+> 📖 对应正文：[FMCW 调制原理](mmwave/fmcw.md)
+
 ### 频率时间关系
 
 ![FMCW 频率波形](images/fmcw/FMCW_Fwave.png)
@@ -37,6 +39,8 @@
 ---
 
 ## 信号处理
+
+> 📖 对应正文：[信号处理技术](mmwave/signal-processing.md) · [MIMO 与 DOA 估计](mmwave/mimo-doa.md)
 
 ### 发射接收原理
 
@@ -79,6 +83,8 @@
 ---
 
 ## 目标检测
+
+> 📖 对应正文：[目标检测算法](mmwave/target-detection.md)
 
 ### CFAR 分析
 

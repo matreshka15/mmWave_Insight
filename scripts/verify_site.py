@@ -118,6 +118,21 @@ def check_built_site() -> None:
                 errors.append(f"[ChinaNet] External resource loaded in {html_path}: {url}")
 
 
+    # 3. Interactive playground (6 widgets) & exercises (7 quizzes) regression gate
+    pg_html = os.path.join("site", "interactive-playground", "index.html")
+    if os.path.exists(pg_html):
+        with open(pg_html, encoding="utf-8", errors="ignore") as f:
+            w_cnt = len(re.findall(r'data-mm-widget="', f.read()))
+        if w_cnt < 6:
+            errors.append(f"[Interactive] Expected >=6 playground widgets, found {w_cnt}")
+    ex_html = os.path.join("site", "exercises", "index.html")
+    if os.path.exists(ex_html):
+        with open(ex_html, encoding="utf-8", errors="ignore") as f:
+            q_cnt = len(re.findall(r'class="mm-quiz"', f.read()))
+        if q_cnt < 7:
+            errors.append(f"[Interactive] Expected >=7 quiz blocks, found {q_cnt}")
+
+
 def main() -> int:
     check_workflows()
     check_markdown_links()

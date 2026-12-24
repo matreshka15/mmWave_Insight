@@ -2,6 +2,11 @@
 
 本页汇总本站常用术语的中英对照与简要解释，便于检索。鼠标悬停文中出现的带点下划线词语可显示简要解释（启用 `abbr` 扩展）。
 
+!!! tip "🧭 按主题直达正文章节"
+    - **基础与方程**：[雷达原理概述](radar-basics/overview.md) · [雷达方程](radar-basics/radar-equation.md) · [多普勒效应](radar-basics/doppler-effect.md)
+    - **信号与检测**：[FMCW 调制](mmwave/fmcw.md) · [信号处理](mmwave/signal-processing.md) · [目标检测 CFAR](mmwave/target-detection.md) · [MIMO 与 DOA](mmwave/mimo-doa.md)
+    - **实践与互动**：[IWR1443 硬件](iwr1443/hardware.md) · [互动游乐场](interactive-playground.md) · [练习题库](exercises.md)
+
 ## A
 
 *[ADC]: Analog-to-Digital Converter 模数转换器

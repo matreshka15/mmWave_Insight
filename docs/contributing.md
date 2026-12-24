@@ -72,3 +72,12 @@ mkdocs build --strict
 ## 📜 许可
 
 提交即视为同意本项目 [MIT 许可](https://github.com/matreshka15/mmWave_Insight/blob/main/LICENSE)。
+
+## ✅ 提交 PR 前质量门禁
+
+提交前请在本地运行严格构建与自动化检查（确保零死链、零境外 CDN 外链）：
+
+```bash
+mkdocs build --strict
+python3 scripts/verify_site.py
+```
