@@ -3,8 +3,9 @@ venv/
 env/
 ENV/
 
-# MkDocs 构建输出
+# MkDocs 构建输出与缓存
 site/
+.cache/
 
 # Python 缓存
 __pycache__/

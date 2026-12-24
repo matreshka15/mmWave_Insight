@@ -11,8 +11,9 @@ pip install -r requirements.txt
 # Local preview (live-reload)
 mkdocs serve
 
-# Build static site
-mkdocs build
+# Strict build + automated quality & China-network verification
+mkdocs build --strict
+python3 scripts/verify_site.py
 
 # Deploy to GitHub Pages
 mkdocs gh-deploy
@@ -25,39 +26,40 @@ mkdocs gh-deploy
 | `mkdocs.yml` | Site config, nav tree, extensions, plugins |
 | `docs/` | All Markdown content pages |
 | `docs/stylesheets/extra.css` | Custom CSS overrides |
-| `docs/javascripts/` | MathJax + Mermaid init scripts; bundled libs |
+| `docs/javascripts/` | MathJax + Mermaid lazy-loaders, page-loader, and bundled libs (`tex-svg.js`, `mermaid.min.js`) |
 | `docs/images/` | Figures and diagrams |
+| `overrides/main.html` | Custom font stack fallback & first-load splash overlay |
+| `scripts/verify_site.py` | Automated CI/local check for links, assets, security, and Mainland China zero-CDN guarantee |
 
 ## Content Sections
 
 Defined in the `nav` block of `mkdocs.yml`:
 
-- `radar-basics/` — Overview, radar equation, Doppler effect
-- `mmwave/` — FMCW modulation, signal processing, target detection
-- `iwr1443/` — IWR1443 hardware, development environment
-- Root-level pages — Home (`index.md`), interactive playground, exercises, image gallery, references
+- `radar-basics/` — Overview (`overview.md`), radar equation (`radar-equation.md`), Doppler effect (`doppler-effect.md`)
+- `mmwave/` — FMCW modulation (`fmcw.md`), signal processing (`signal-processing.md`), target detection (`target-detection.md`), MIMO & DOA (`mimo-doa.md`), advanced topics (`advanced-topics.md`)
+- `iwr1443/` — IWR1443 hardware (`hardware.md`), development environment (`development.md`)
+- Root-level pages — Home (`index.md`), interactive playground (`interactive-playground.md`), exercises (`exercises.md`), image gallery (`image-gallery.md`), references (`references.md`), glossary (`glossary.md`), contributing (`contributing.md`), changelog (`changelog.md`)
 
 ## Writing Conventions
 
 - **Language**: Chinese is primary; technical terms may include English in parentheses.
-- **Math**: Use `pymdownx.arithmatex` (`$...$` inline, `$$...$$` block). MathJax renders via `docs/javascripts/mathjax.js`.
-- **Diagrams**: Use fenced ` ```mermaid ``` ` blocks. Mermaid is bundled locally at `docs/javascripts/libs/mermaid.min.js`.
-- **Admonitions**: Use `!!! tip`, `!!! info`, `!!! abstract`, `!!! warning`, `??? question` (collapsible) for callouts.
-- **Tabs**: Use `=== "Label"` inside `pymdownx.tabbed` blocks for side-by-side comparisons.
-- **Headings**: Emoji prefixes are standard (e.g., `## 🔬 原理分析`).
+- **Math**: Use `pymdownx.arithmatex` (`$...$` inline, `$$...$$` block). MathJax renders via local `docs/javascripts/libs/tex-svg.js` lazy-loaded by `docs/javascripts/mathjax.js`.
+- **Diagrams**: Use fenced ` ```mermaid ``` ` blocks. Mermaid is bundled locally at `docs/javascripts/libs/mermaid.min.js` with `securityLevel: "antiscript"`.
+- **Admonitions**: Use `!!! tip`, `!!! info`, `!!! abstract`, `!!! warning`, `??? question` in `docs/`; in root `README.md`, use GitHub Alerts (`> [!TIP]`, `> [!NOTE]`).
+- **Markdown inside HTML**: Always add `markdown` attribute (e.g., `<div align="center" markdown>`) whenever placing Markdown links/buttons inside raw HTML tags.
 - **Cross-links**: Use relative Markdown links (`../radar-basics/overview.md`), not site-root paths.
 
 ## Adding a New Page
 
 1. Create `docs/<section>/<page>.md`.
-2. Add an entry to the `nav` block in `mkdocs.yml`.
-3. Run `mkdocs serve` to verify rendering.
+2. Add an entry to the `nav` block in `mkdocs.yml` and sync `README.md` / `AGENTS.md`.
+3. Run `mkdocs build --strict && python3 scripts/verify_site.py` before committing.
 
-## Key Configuration Notes
+## Key Configuration & China-Network Rules
 
-- `pymdownx.superfences` uses a **custom fence** for Mermaid — always use `name: mermaid` in config; do **not** add `mermaid` to `extra_javascript` directly.
-- JS/CSS assets are **bundled locally** under `docs/javascripts/libs/` and `docs/stylesheets/` — do not reference CDN URLs for these.
-- Search plugin is configured for both `zh` and `en` languages.
+- **Zero external CDNs**: Keep `font: false` in `mkdocs.yml` and bundle all JS/CSS/images locally. Do not introduce external CDN URLs (`googleapis`, `jsdelivr`, `unpkg`, `cdnjs`, `polyfill.io`).
+- **Mermaid fence**: Keep `minify_html: false` in `mkdocs.yml` and `name: mermaid` in `pymdownx.superfences`; do not add `mermaid.min.js` to `extra_javascript`.
+- **Git hygiene**: Never commit `.cache/` or `site/` build artifacts; keep only `.github/workflows/deploy.yml` as the single Pages deploy workflow.
 
 ## Relevant Docs
 

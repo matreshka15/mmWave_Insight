@@ -14,187 +14,108 @@
 
 </div>
 
-!!! tip "🌟 推荐：直接访问在线网站"
-    **最佳阅读体验** → [👉 点击访问在线网站](https://matreshka15.github.io/mmWave_Insight/)
-
-    在线网站提供：
-    - 📐 完美渲染的数学公式
-    - 🔍 全文搜索功能
-    - 📱 移动端适配
-
-    **建议收藏网址以便随时查阅** ⭐
-
----
+> [!TIP]
+> **推荐直接访问在线网站获得最佳阅读体验** → [👉 点击访问 mmWave Insight](https://matreshka15.github.io/mmWave_Insight/)
+>
+> - 📐 本地化 SVG 数学公式与 Mermaid 图表（按需懒加载，零境外 CDN 依赖）
+> - 🔍 中英文全文搜索与深色/浅色主题切换
+> - 📱 桌面与移动端自适应排版
 
 ## 👋 欢迎
 
 欢迎来到 **mmWave Insight**！这是一个专注于毫米波雷达技术的开源学习平台，旨在为工程师、研究人员和学生提供系统、深入的毫米波雷达知识。
 
-**🎯 开始学习**：建议直接访问 [📖 在线网站](https://matreshka15.github.io/mmWave_Insight/)，获得最佳阅读体验！
-
 无论你是雷达领域的新手，还是希望深化理解 FMCW 信号处理的工程师，本手册都将为你提供：
 
-- 📚 **系统化的知识体系**：从基础原理到实际应用
-- 🔬 **深入的技术讲解**：包含详细的数学推导和算法分析
+- 📚 **系统化的知识体系**：从雷达基础理论到 MIMO 与前沿专题
+- 🔬 **深入的技术讲解**：包含完整的数学推导与算法分析
 - 💻 **实用的代码示例**：Python、MATLAB 实现参考
-- 🎯 **TI IWR1443 实战**：硬件平台和开发指导
-- 🖼️ **丰富的可视化**：技术图表和信号处理流程图
+- 🎮 **互动学习与练习**：交互式游乐场与分层练习题库
+- 🎯 **TI IWR1443 实战**：硬件架构与开发环境搭建指南
 
 ## 📖 手册内容
 
-本手册内容涵盖毫米波雷达技术的核心知识领域：
+本手册内容与在线站点导航完全同步，共分为五大板块：
 
-### 🎯 第一部分：雷达基础
+### 📚 第一部分：基础入门
 
-深入理解雷达的基本原理和核心概念：
-
-- **[雷达概述](docs/radar-basics/overview.md)**：雷达的工作原理、分类与应用
-- **[雷达方程](docs/radar-basics/radar-equation.md)**：雷达性能分析的数学基础
+- **[雷达原理概述](docs/radar-basics/overview.md)**：雷达的工作原理、分类与应用
+- **[雷达方程详解](docs/radar-basics/radar-equation.md)**：雷达性能分析的数学基础
 - **[多普勒效应](docs/radar-basics/doppler-effect.md)**：速度测量原理与应用
 
-### 📡 第二部分：毫米波雷达技术
+### 🔬 第二部分：进阶理论
 
-掌握 FMCW 毫米波雷达的核心技术：
+- **[FMCW 调制原理](docs/mmwave/fmcw.md)**：调频连续波雷达测距测速原理
+- **[信号处理技术](docs/mmwave/signal-processing.md)**：FFT、Range-Doppler 等核心处理链路
+- **[目标检测算法](docs/mmwave/target-detection.md)**：CFAR 检测与门限估计方法
+- **[MIMO 与 DOA 估计](docs/mmwave/mimo-doa.md)**：虚拟阵列、波束成形与 MUSIC 等测角算法
+- **[高级主题](docs/mmwave/advanced-topics.md)**：干扰抑制、4D 成像雷达等进阶方向
 
-- **[FMCW 调制](docs/mmwave/fmcw.md)**：调频连续波雷达原理
-- **[信号处理](docs/mmwave/signal-processing.md)**：FFT、DOA、MUSIC 算法详解
+### 🎮 第三部分：互动学习
 
-### 🔧 第三部分：IWR1443 开发平台
+- **[交互式游乐场](docs/interactive-playground.md)**：可视化信号流程与交互实验
+- **[练习题库](docs/exercises.md)**：分阶段自测题与进阶思考
 
-TI IWR1443 芯片的硬件与开发实践：
+### 🛠️ 第四部分：硬件平台（TI IWR1443）
 
-- **[硬件介绍](docs/iwr1443/hardware.md)**：芯片架构与 MIMO 配置
-- **[开发环境](docs/iwr1443/development.md)**：SDK、CCS、UniFlash 使用指南
+- **[IWR1443 硬件](docs/iwr1443/hardware.md)**：芯片架构与 MIMO 配置
+- **[开发环境搭建](docs/iwr1443/development.md)**：SDK、CCS、UniFlash 使用指南
 
-### 📚 第四部分：学习资源
+### 📖 第五部分：附加资源
 
-- **[参考资料](docs/references.md)**：经典教材、重要论文、在线课程
 - **[图片库](docs/image-gallery.md)**：技术图表汇总
+- **[参考资料](docs/references.md)**：经典教材、重要论文与在线课程
+- **[术语表](docs/glossary.md)**：中英文毫米波雷达核心术语速查
+- **[贡献指南](docs/contributing.md)** 与 **[更新日志](docs/changelog.md)**
 
 ## 🎓 适合人群
 
-本手册适合以下读者：
-
-- 🎯 **雷达工程师**：系统学习毫米波雷达技术
-- 🔬 **科研人员**：快速了解 FMCW 信号处理算法
-- 🎓 **在校学生**：自动驾驶、通信等专业课程辅助
-- 💼 **产品经理**：理解毫米波雷达产品技术细节
-- 🚗 **自动驾驶从业者**：掌握车载雷达核心原理
+- 🎯 **雷达工程师**：系统梳理毫米波雷达与信号处理体系
+- 🔬 **科研人员**：快速查阅 FMCW、CFAR、MIMO/DOA 数学推导
+- 🎓 **在校学生**：自动驾驶、通信与信号处理课程辅助
+- 💼 **产品经理**：理解毫米波雷达核心性能指标与硬件边界
+- 🚗 **自动驾驶从业者**：掌握车载毫米波雷达工作原理
 
 ## 🗺️ 学习路线建议
 
-### 入门路径（1-2周）
-
-1. 阅读[雷达概述](docs/radar-basics/overview.md)，建立基础概念
-2. 学习[雷达方程](docs/radar-basics/radar-equation.md)，理解性能参数
-3. 了解[FMCW 调制](docs/mmwave/fmcw.md)原理
-
-### 进阶路径（2-4周）
-
-1. 深入[信号处理](docs/mmwave/signal-processing.md)算法
-2. 学习[多普勒效应](docs/radar-basics/doppler-effect.md)应用
-3. 实践 Python/MATLAB 代码示例
-
-### 实战路径（4-8周）
-
-1. 研究[IWR1443 硬件](docs/iwr1443/hardware.md)
-2. 搭建[开发环境](docs/iwr1443/development.md)
-3. 完成实际项目开发
-4. 阅读[参考资料](docs/references.md)深化理解
-
----
+1. **入门路径（1–2 周）**：雷达原理概述 → 雷达方程详解 → 多普勒效应 → FMCW 调制原理
+2. **进阶路径（2–4 周）**：信号处理技术 → 目标检测算法 → MIMO 与 DOA 估计 → 互动学习与练习题库
+3. **实战路径（4–8 周）**：IWR1443 硬件 → 开发环境搭建 → 高级主题与参考资料
 
 ## ❓ 常见问题
 
-### 📐 数学公式显示不出来？
+### 🌏 中国大陆访问速度或公式/图表加载慢怎么办？
 
-!!! warning "国内用户注意"
-    如果你在国内访问网站时**数学公式无法显示**，这是因为 MathJax CDN 在国内访问受限。
+> [!NOTE]
+> 本站已完成**全站静态资源本地化**（已禁用 Google Fonts CDN，MathJax SVG 引擎与 Mermaid 均托管于站内并按需懒加载），无需依赖境外第三方 CDN。
 
-    **解决方案**：
+由于站点托管在 GitHub Pages，中国大陆部分运营商网络在首次加载含大量公式（`tex-svg.js`）或流程图（`mermaid.min.js`）的页面时，可能需要等待数秒，浏览器缓存后再次访问会显著变快。如需完全离线阅读，可本地运行：
 
-    1. **推荐**：使用科学上网工具（代理）
-    2. **备选**：等待页面完全加载（可能需要较长时间）
-    3. **离线**：Clone 本仓库到本地运行（见贡献指南）
+```bash
+git clone https://github.com/matreshka15/mmWave_Insight.git
+cd mmWave_Insight
+pip install -r requirements.txt
+mkdocs serve
+```
 
+## 👥 关于作者与致谢
 
-## 👥 关于作者
-
-### 主要贡献者
-
-**原始内容作者**：[matreshka15](https://github.com/matreshka15)
-
-- 原始 LaTeX 笔记项目：[mmwave_radar_learning_notebook](https://github.com/matreshka15/mmwave_radar_learning_notebook)
-- 提供了详实的技术内容和图表资源
-
-**网站构建与优化**：本团队
-
-- 将 LaTeX 内容转换为在线阅读格式
-- 优化内容结构与用户体验
-- 持续维护与更新
-
-### 致谢
-
-感谢以下开源项目和资源：
-
-- [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) - 优秀的文档主题
-- [GitHub Pages](https://pages.github.com/) - 免费托管平台
-- [MathJax](https://www.mathjax.org/) - 数学公式渲染
-- Texas Instruments - IWR1443 技术文档
+- **原始内容作者**：[matreshka15](https://github.com/matreshka15)（原始 LaTeX 笔记项目：[mmwave_radar_learning_notebook](https://github.com/matreshka15/mmwave_radar_learning_notebook)）
+- **网站构建与优化**：将 LaTeX 内容转换为在线 MkDocs Material 文档站并持续维护优化
+- **致谢**：[MkDocs Material](https://squidfunk.github.io/mkdocs-material/)、[GitHub Pages](https://pages.github.com/)、[MathJax](https://www.mathjax.org/)、Texas Instruments IWR1443 技术文档
 
 ## 💡 如何贡献
 
-我们欢迎所有形式的贡献！无论是内容改进、错误修正，还是新增章节，都将帮助这个手册变得更好。
+欢迎通过 [GitHub Issues](https://github.com/matreshka15/mmWave_Insight/issues) 报告问题，或提交 Pull Request 补充章节与修正错误。提交前请在本地执行严格构建与质量校验：
 
-### 🐛 报告问题
+```bash
+mkdocs build --strict
+python3 scripts/verify_site.py
+```
 
-发现错误或有改进建议？
-
-1. 在 [Issues](../../issues) 页面创建新 issue
-2. 描述问题或建议（可以用中文或英文）
-3. 添加相关标签（bug、enhancement 等）
-
-### 📝 内容贡献指南
-
-贡献内容时，请遵循以下规范：
-
-- **语言**：中文为主，专业术语可附英文
-- **格式**：使用 Markdown 语法
-- **公式**：使用 LaTeX 格式（`$...$` 或 `$$...$$`）
-- **代码**：注明语言并添加注释
-- **图片**：引用原仓库图片或提供清晰的技术图表
-- **引用**：标注参考文献来源
+详细规范请参阅 [贡献指南](docs/contributing.md)。
 
 ## 📄 许可与版权
 
-### 内容许可
-
-本手册内容基于 [matreshka15/mmwave_radar_learning_notebook](https://github.com/matreshka15/mmwave_radar_learning_notebook) 整理而成，遵循原项目的许可协议。
-
-### 代码许可
-
-网站框架代码（MkDocs 配置、自定义样式等）采用 **MIT License** 开源。
-
-## 📬 联系方式
-
-### 问题反馈
-
-- 📮 **GitHub Issues**：[提交问题](../../issues)（推荐）
-- 💬 **Discussions**：[参与讨论](../../discussions)
-
-### 原始项目
-
-访问原始 LaTeX 笔记项目：
-- 🔗 [mmwave_radar_learning_notebook](https://github.com/matreshka15/mmwave_radar_learning_notebook)
-
-### 社区交流
-
-欢迎在以下平台分享本手册：
-
-- 知乎、CSDN、博客园等技术社区
-- 雷达技术交流群
-- 高校课程资源
-
-*注：分享时请附上本仓库链接，让更多人受益* 🙏
-
----
+- **内容许可**：基于 [matreshka15/mmwave_radar_learning_notebook](https://github.com/matreshka15/mmwave_radar_learning_notebook) 整理，遵循原项目许可协议。
+- **代码许可**：网站框架代码（MkDocs 配置、自定义样式与脚本等）采用 **MIT License** 开源。
