@@ -642,19 +642,7 @@
         const done = loadDone();
         done[id] = true;
         saveDone(done);
-        document.querySelectorAll(".mm-quiz-reset").forEach((btn) => {
-      if (btn.dataset.mmBound) return;
-      btn.dataset.mmBound = "1";
-      btn.addEventListener("click", () => {
-        saveDone({});
-        document.querySelectorAll(".mm-quiz .mm-quiz-msg").forEach((m) => {
-          m.textContent = "";
-          m.className = "mm-quiz-msg";
-        });
         updateProgressBar();
-      });
-    });
-    updateProgressBar();
       } else {
         msg.className = "mm-quiz-msg mm-err";
         msg.textContent = "❌ 偏差较大。" + (hint ? "提示：" + hint : "请检查公式和单位换算。");
@@ -667,6 +655,24 @@
     });
   }
 
+  function initQuizReset() {
+    document.querySelectorAll(".mm-quiz-reset").forEach((btn) => {
+      if (btn.dataset.mmResetBound) return;
+      btn.dataset.mmResetBound = "1";
+      btn.addEventListener("click", () => {
+        saveDone({});
+        document.querySelectorAll(".mm-quiz .mm-quiz-msg").forEach((m) => {
+          m.textContent = "";
+          m.className = "mm-quiz-msg";
+        });
+        document.querySelectorAll(".mm-quiz input").forEach((i) => {
+          i.value = "";
+        });
+        updateProgressBar();
+      });
+    });
+  }
+
   function mountAll() {
     document.querySelectorAll('[data-mm-widget="fmcw"]').forEach(initFmcwSim);
     document.querySelectorAll('[data-mm-widget="radar-eq"]').forEach(initRadarEqSim);
@@ -675,6 +681,7 @@
     document.querySelectorAll('[data-mm-widget="accuracy"]').forEach(initAccuracySim);
     document.querySelectorAll('[data-mm-widget="toolbox"]').forEach(initToolboxSim);
     document.querySelectorAll(".mm-quiz").forEach(initQuiz);
+    initQuizReset();
     updateProgressBar();
   }
 
