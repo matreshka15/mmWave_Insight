@@ -58,5 +58,8 @@ jobs:
       - name: Run site quality & China-network verification
         run: python3 scripts/verify_site.py
 
+      - name: Strip sourcemap files from published site
+        run: find site/assets -name "*.map" -type f -delete
+
       - name: Deploy to GitHub Pages
         run: mkdocs gh-deploy --force --no-history

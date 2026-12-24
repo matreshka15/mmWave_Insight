@@ -77,6 +77,8 @@ graph TD
 
 ### GO-CFAR 算法
 
+![多目标遮蔽与杂波边缘典型检测问题示意](../images/target-detection/problem_1.png){ loading=lazy }
+
 !!! success "最大选择 CFAR（Greatest Of CFAR）"
     **原理**：选择左右窗口中较大的噪声估计值
 

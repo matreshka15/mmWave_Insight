@@ -2,6 +2,25 @@
 
 本页记录 mmWave Insight 文档站点的重要变更。版本遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 规范。
 
+## [1.2.0] — 2026-12-23
+
+### ✨ 新增
+- **互动游乐场真交互升级**：新增纯原生 JS + HTML5 Canvas 零外链交互引擎（`docs/javascripts/playground.js`），上线 FMCW 测距/测速实时波形模拟器（含 IWR1443 ADC 带宽预警）、雷达方程 $R_{\max}$ 滑块计算器、多普勒模拟器及 128 点 FFT 频谱与窗函数对比模拟器。
+- **互动题库升级**：接入 5 道数值填空即时判分组件与 `localStorage` 进度条，新增 CA-CFAR 门限与 MIMO 虚拟阵列角度分辨率两道练习题，并补齐 3 道进阶挑战参考思路。
+- **自动化质量与大陆零外链门禁**：新增 `scripts/verify_site.py` 并集成至 CI，自动检查工作流唯一性、相对链接、安全配置及全站零境外 CDN 资源加载。
+
+### 🐛 修复
+- 删除与 `deploy.yml` 冲突的冗余工作流 `.github/workflows/deploy-docs.yml`。
+- 修复 `docs/exercises.md` 底部按钮因缺少 `markdown` 属性导致原样输出源码及 `../` 死链的双重 Bug。
+- 修正 `docs/interactive-playground.md` 与 `docs/exercises.md` 中两处 1000 倍拍频量级错误（`kHz` → `MHz`）。
+- 修复 `mathjax.js` 与 `mermaid-init.js` 在弱网下载期间 SPA 切页导致公式/图表漏渲染的异步竞态，并支持加载失败自动重试。
+
+### 🔧 优化与安全
+- 删除废弃的 `tex-mml-chtml.js`（1.15 MB）与全局 `polyfill.min.js`（102 KB），CI 发布前自动清理 `.js.map`。
+- 收紧 Mermaid `securityLevel` 为 `antiscript`；为首屏遮罩 `#mm-loader` 增加超时兜底、`<noscript>`、`prefers-reduced-motion` 及仅首屏显示策略。
+- 将 10 张既有本地技术图回填嵌入 `fmcw.md`、`signal-processing.md`、`target-detection.md` 与 `mimo-doa.md`。
+- 忽略并移除 `.cache/` 跟踪，锁定 `requirements.txt` 主版本上限，同步更新 `README.md` 与 `AGENTS.md`。
+
 ## [1.1.0] — 2026-04-23
 
 ### ✨ 新增

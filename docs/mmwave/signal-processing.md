@@ -85,6 +85,8 @@ graph LR
 
 ### 数学表达
 
+![中频信号相位特征分析](../images/signal-processing/phaseOfIF.png){ loading=lazy }
+
 !!! info "Range FFT 公式"
     对于单个 chirp 的 $N$ 个采样点 $s[n]$（$n=0,1,...,N-1$）：
 
