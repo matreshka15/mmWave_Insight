@@ -1,7 +1,7 @@
 # 📝 互动练习与案例
 
 <div class="mm-quiz-progress">
-  <div class="mm-quiz-progress-text">自测进度：0 / 4 题已通过 (0%)</div>
+  <div class="mm-quiz-progress-text">自测进度：0 / 5 题已通过 (0%)</div>
   <div class="mm-quiz-progress-bar"><div class="mm-quiz-progress-fill"></div></div>
 </div>
 
@@ -30,6 +30,13 @@
 1. 计算在 100 m 距离上的接收功率
 2. 若接收机灵敏度为 -100 dBm，判断是否能检测到目标
 3. 计算最大探测距离（假设 SNR 需要 10 dB）
+
+<div class="mm-quiz" data-id="ex1_pr" data-answer="-107.2" data-tol="0.02" data-hint="先算线性接收功率 P_r（约 1.92×10⁻¹⁴ W），再换算为 10·log10(P_r/1mW) dBm">
+  <strong>⚡ 快速自测（第 1 问）：</strong>接收功率 $P_r$ ≈
+  <input type="number" step="0.1" placeholder="输入数值"> dBm
+  <button type="button">验证答案</button>
+  <div class="mm-quiz-msg"></div>
+</div>
 
 ??? success "解答过程"
     **第 1 问：计算接收功率**

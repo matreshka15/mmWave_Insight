@@ -276,7 +276,28 @@ graph TD
 !!! tip "学习目标"
     理解 FFT 在雷达信号处理中的作用，观察时域信号转换为频域
 
-### 🎵 信号合成
+### 🎵 信号合成与实时 FFT 频谱对比
+
+<div class="mm-widget" data-mm-widget="fft">
+  <div class="mm-controls">
+    <div class="mm-ctrl"><label>强目标频率 f₁ <span data-v="f1">12.5 bin</span></label><input type="range" data-k="f1" min="4" max="56" step="0.5" value="12.5"></div>
+    <div class="mm-ctrl"><label>弱目标频率 f₂ <span data-v="f2">18.0 bin</span></label><input type="range" data-k="f2" min="4" max="56" step="0.5" value="18.0"></div>
+    <div class="mm-ctrl"><label>信噪比 SNR <span data-v="snr">20 dB</span></label><input type="range" data-k="snr" min="0" max="40" step="2" value="20"></div>
+    <div class="mm-ctrl"><label>窗函数选择</label>
+      <select data-k="win" style="width:100%;padding:0.35rem;border-radius:6px;">
+        <option value="rect">矩形窗 (Rectangular)</option>
+        <option value="hann" selected>汉宁窗 (Hann)</option>
+        <option value="hamming">汉明窗 (Hamming)</option>
+      </select>
+    </div>
+  </div>
+  <div class="mm-metrics">
+    <div class="mm-metric"><div class="mm-metric-k">当前窗函数特性</div><div class="mm-metric-v" data-out="wdesc" style="font-size:0.86rem;">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">双目标频率间隔</div><div class="mm-metric-v" data-out="df">-</div></div>
+  </div>
+  <canvas class="mm-canvas" aria-label="128 点实时 FFT 幅度谱与窗函数对比图"></canvas>
+</div>
+
 
 <div class="fft-section" markdown>
 

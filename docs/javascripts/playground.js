@@ -322,6 +322,155 @@
     update();
   }
 
+
+  // ---- 3.5 FFT 频谱分析与窗函数实时模拟器（纯原生 128 点 DFT） ----
+  function initFftSim(root) {
+    if (root.dataset.mmBound) return;
+    root.dataset.mmBound = "1";
+
+    const q = (sel) => root.querySelector(sel);
+    const inF1 = q('[data-k="f1"]');
+    const inF2 = q('[data-k="f2"]');
+    const inSnr = q('[data-k="snr"]');
+    const inWin = q('[data-k="win"]');
+    const canvas = q("canvas");
+
+    function winVal(type, n, N) {
+      if (type === "hann") return 0.5 * (1 - Math.cos((2 * Math.PI * n) / (N - 1)));
+      if (type === "hamming") return 0.54 - 0.46 * Math.cos((2 * Math.PI * n) / (N - 1));
+      return 1.0;
+    }
+
+    function update() {
+      const f1 = parseFloat(inF1.value);
+      const f2 = parseFloat(inF2.value);
+      const snr = parseFloat(inSnr.value);
+      const win = inWin.value;
+
+      q('[data-v="f1"]').textContent = f1.toFixed(1) + " bin";
+      q('[data-v="f2"]').textContent = f2.toFixed(1) + " bin";
+      q('[data-v="snr"]').textContent = snr.toFixed(0) + " dB";
+
+      const N = 128;
+      const noiseAmp = Math.pow(10, -snr / 20);
+      const sig = new Float64Array(N);
+      // 确定性伪随机噪声，拖动滑块时画面稳定不抖动
+      let seed = 1337;
+      function rand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed / 2147483647) * 2 - 1;
+      }
+
+      for (let n = 0; n < N; n++) {
+        const w = winVal(win, n, N);
+        const s =
+          Math.cos((2 * Math.PI * f1 * n) / N) +
+          0.45 * Math.cos((2 * Math.PI * f2 * n) / N) +
+          noiseAmp * rand();
+        sig[n] = s * w;
+      }
+
+      // 计算前 N/2 个正频率点的 dB 幅度谱
+      const half = N / 2;
+      const magDb = new Float64Array(half);
+      let maxMag = 1e-9;
+      const mags = new Float64Array(half);
+      for (let k = 0; k < half; k++) {
+        let re = 0, im = 0;
+        for (let n = 0; n < N; n++) {
+          const ang = (2 * Math.PI * k * n) / N;
+          re += sig[n] * Math.cos(ang);
+          im -= sig[n] * Math.sin(ang);
+        }
+        mags[k] = Math.hypot(re, im);
+        if (mags[k] > maxMag) maxMag = mags[k];
+      }
+      for (let k = 0; k < half; k++) {
+        magDb[k] = Math.max(-60, 20 * Math.log10((mags[k] + 1e-9) / maxMag));
+      }
+
+      const winNames = { rect: "矩形窗（主瓣最窄，旁瓣 -13 dB）", hann: "汉宁窗（旁瓣 -31 dB，泄漏大幅抑制）", hamming: "汉明窗（旁瓣 -43 dB，均衡推荐）" };
+      q('[data-out="wdesc"]').textContent = winNames[win] || win;
+      q('[data-out="df"]').textContent = Math.abs(f2 - f1).toFixed(1) + " bins";
+
+      if (canvas) drawFftCanvas(canvas, magDb, f1, f2);
+    }
+
+    [inF1, inF2, inSnr, inWin].forEach((el) => el && el.addEventListener("input", update));
+    root._mmRedraw = update;
+    update();
+  }
+
+  function drawFftCanvas(canvas, magDb, f1, f2) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 560;
+    const h = 200;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const c = themeColors();
+    ctx.fillStyle = c.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const padL = 48, padR = 16, padT = 18, padB = 30;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+
+    // Grid (-60 dB to 0 dB)
+    ctx.strokeStyle = c.grid;
+    ctx.fillStyle = c.text;
+    ctx.font = "11px system-ui, sans-serif";
+    for (let db = 0; db >= -60; db -= 20) {
+      const y = padT + ((-db) / 60) * ph;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(w - padR, y);
+      ctx.stroke();
+      ctx.fillText(db + " dB", 4, y + 4);
+    }
+
+    // Axes
+    ctx.strokeStyle = c.axis;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + ph);
+    ctx.lineTo(w - padR, padT + ph);
+    ctx.stroke();
+
+    // Spectrum curve
+    ctx.strokeStyle = c.tx;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let k = 0; k < magDb.length; k++) {
+      const x = padL + (k / (magDb.length - 1)) * pw;
+      const y = padT + ((-magDb[k]) / 60) * ph;
+      if (k === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Target markers
+    [
+      { f: f1, col: c.tx, lbl: "目标1" },
+      { f: f2, col: c.rx, lbl: "目标2" },
+    ].forEach((t) => {
+      const x = padL + (t.f / (magDb.length - 1)) * pw;
+      ctx.strokeStyle = t.col;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x, padT);
+      ctx.lineTo(x, padT + ph);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+
+    ctx.fillStyle = c.text;
+    ctx.fillText("频率索引 Bin (0 ~ 63，强目标 f1=" + f1.toFixed(1) + "，弱目标 f2=" + f2.toFixed(1) + ")", padL, h - 8);
+  }
+
   // ---- 4. 练习题即时判分器 + 进度持久化 ----
   const QUIZ_KEY = "mmwave_quiz_done_v1";
   function loadDone() {
@@ -393,6 +542,7 @@
     document.querySelectorAll('[data-mm-widget="fmcw"]').forEach(initFmcwSim);
     document.querySelectorAll('[data-mm-widget="radar-eq"]').forEach(initRadarEqSim);
     document.querySelectorAll('[data-mm-widget="doppler"]').forEach(initDopplerSim);
+    document.querySelectorAll('[data-mm-widget="fft"]').forEach(initFftSim);
     document.querySelectorAll(".mm-quiz").forEach(initQuiz);
     updateProgressBar();
   }
