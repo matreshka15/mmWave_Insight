@@ -458,3 +458,157 @@
     from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: translateY(0); }
 }
+
+/* ===== 交互式游乐场与自测题库组件样式 ===== */
+.mm-widget {
+  border: 1px solid var(--md-default-fg-color--lightest, rgba(63, 81, 181, 0.18));
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  margin: 1rem 0 1.4rem;
+  background: var(--md-code-bg-color, #f8f9fc);
+}
+.mm-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.mm-ctrl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.mm-ctrl input[type="range"] {
+  width: 100%;
+  accent-color: #3f51b5;
+  cursor: pointer;
+}
+.mm-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.mm-presets button {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(63, 81, 181, 0.35);
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.mm-presets button:hover {
+  background: rgba(63, 81, 181, 0.12);
+}
+.mm-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.65rem;
+  margin: 0.8rem 0;
+}
+.mm-metric {
+  background: var(--md-default-bg-color, #fff);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.08));
+}
+.mm-metric-k {
+  font-size: 0.74rem;
+  opacity: 0.75;
+}
+.mm-metric-v {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #3f51b5;
+  margin-top: 0.15rem;
+}
+[data-md-color-scheme="slate"] .mm-metric-v {
+  color: #9fa8da;
+}
+.mm-canvas {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  margin-top: 0.65rem;
+}
+.mm-warn-box {
+  display: none;
+  margin-top: 0.7rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  background: rgba(255, 152, 0, 0.14);
+  border-left: 3px solid #f57c00;
+}
+
+/* 自测题判分组件 */
+.mm-quiz-progress {
+  margin: 0.8rem 0 1.2rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--md-code-bg-color, #f5f7fb);
+}
+.mm-quiz-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(63, 81, 181, 0.16);
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+.mm-quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3f51b5, #009688);
+  transition: width 0.35s ease;
+}
+.mm-quiz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  background: var(--md-code-bg-color, #f5f7fb);
+}
+.mm-quiz input {
+  width: 130px;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(63, 81, 181, 0.35);
+  background: var(--md-default-bg-color, #fff);
+  color: inherit;
+  font-size: 0.9rem;
+}
+.mm-quiz button {
+  padding: 0.36rem 0.9rem;
+  border-radius: 6px;
+  border: none;
+  background: #3f51b5;
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.mm-quiz button:hover {
+  background: #303f9f;
+}
+.mm-quiz-msg {
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: 100%;
+}
+.mm-quiz-msg.mm-ok {
+  color: #2e7d32;
+}
+.mm-quiz-msg.mm-err {
+  color: #c62828;
+}
+[data-md-color-scheme="slate"] .mm-quiz-msg.mm-ok {
+  color: #81c784;
+}
+[data-md-color-scheme="slate"] .mm-quiz-msg.mm-err {
+  color: #ef9a9a;
+}

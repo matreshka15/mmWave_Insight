@@ -1,5 +1,10 @@
 # 📝 互动练习与案例
 
+<div class="mm-quiz-progress">
+  <div class="mm-quiz-progress-text">自测进度：0 / 4 题已通过 (0%)</div>
+  <div class="mm-quiz-progress-bar"><div class="mm-quiz-progress-fill"></div></div>
+</div>
+
 !!! abstract "练习说明"
     本页面提供一系列互动练习，帮助你巩固所学知识。每个练习都包含详细的解答过程。
 
@@ -241,9 +246,11 @@
     
     调频斜率：$S = B/T_c = 4 \times 10^9 / 60 \times 10^{-6} = 66.67$ MHz/μs
     
-    - 前车 1：$f_{beat} = 2SR/c = 2 \times 66.67 \times 10^{12} \times 50 / 3 \times 10^8 = 22.2$ kHz
-    - 前车 2：$f_{beat} = 53.3$ kHz
-    - 大卡车：$f_{beat} = 88.9$ kHz
+    - 前车 1：$f_{beat} = 2SR/c = 2 \times 66.67 \times 10^{12} \times 50 / 3 \times 10^8 = 22.2$ MHz
+    - 前车 2：$f_{beat} = 53.3$ MHz
+    - 大卡车：$f_{beat} = 88.9$ MHz
+
+    > **工程注意**：上述拍频已显著超过常规车载芯片（如 TI IWR1443 约 5–15 MHz）的中频带宽，因此实际高速远距雷达通常会降低调频斜率 $S$（如减小带宽至 1 GHz 或加长 $T_c$）。
     
     **任务 2：相对速度**
     
@@ -313,6 +320,52 @@
 
 ---
 
+## 🎚️ 练习 4：CA-CFAR 门限因子计算
+
+### 题目
+
+某 1D CA-CFAR 检测器共有 $N = 16$ 个参考单元（两侧各 8 个），要求虚警概率 $P_{fa} = 10^{-4}$。计算门限缩放因子 $\alpha$（提示：$\alpha = N(P_{fa}^{-1/N} - 1)$）。
+
+<div class="mm-quiz" data-id="ex4_cfar" data-answer="12.45" data-tol="0.05" data-hint="计算 16 * (10^(4/16) - 1) = 16 * (10^0.25 - 1)">
+  <strong>⚡ 快速自测：</strong>门限因子 $\alpha$ ≈
+  <input type="number" step="0.01" placeholder="输入数值">
+  <button type="button">验证答案</button>
+  <div class="mm-quiz-msg"></div>
+</div>
+
+??? success "解答过程"
+
+    $$
+    \alpha = N\left(P_{fa}^{-1/N} - 1\right) = 16 \times \left((10^{-4})^{-1/16} - 1\right) = 16 \times (10^{0.25} - 1) \approx 16 \times 0.7783 \approx 12.45
+    $$
+
+    对应对数门限增益约 $10\log_{10}(12.45) \approx 10.95\text{ dB}$。
+
+---
+
+## 📡 练习 5：MIMO 虚拟阵列与角度分辨率
+
+### 题目
+
+TI IWR1443 具备 **3 个发射天线（TX）** 和 **4 个接收天线（RX）**，若水平方向构成 $N_v = 8$ 个半波长（$d = \lambda/2$）均匀线阵虚拟通道，求正前方（$\theta = 0^\circ$）的理论角度分辨率 $\Delta\theta$（单位：度）。
+
+<div class="mm-quiz" data-id="ex5_doa" data-answer="14.3" data-tol="0.05" data-hint="使用 Δθ ≈ 2/N_v 弧度，再乘 180/π 转为角度">
+  <strong>⚡ 快速自测：</strong>理论角度分辨率 $\Delta\theta$ ≈
+  <input type="number" step="0.1" placeholder="输入数值"> °
+  <button type="button">验证答案</button>
+  <div class="mm-quiz-msg"></div>
+</div>
+
+??? success "解答过程"
+
+    对于间距 $d = \lambda/2$ 的 $N_v$ 元均匀线阵，法线方向（$\theta = 0^\circ$）的 3 dB 角度分辨率近似为：
+
+    $$
+    \Delta\theta \approx \frac{\lambda}{N_v d \cos\theta} = \frac{2}{N_v} \text{ rad} = \frac{2}{8} \times \frac{180^\circ}{\pi} \approx 14.3^\circ
+    $$
+
+---
+
 ## 🎓 进阶挑战
 
 准备好了吗？尝试这些进阶问题：
@@ -320,11 +373,23 @@
 ??? question "挑战 1：2D-FFT 理解"
     给定 Range-Doppler Map，如何判断目标是在靠近还是远离？如何处理速度模糊？
 
+    ??? success "参考思路"
+        - **方向判断**：正多普勒频率（相移超前）通常对应目标靠近，负多普勒频率对应远离（取决于混频器 I/Q 极性定义）。
+        - **解速度模糊**：采用交错双帧/多 Chirp 间隔（Staggered PRF）配合中国剩余定理（CRT），或借助卡尔曼跟踪跨帧预测。
+
 ??? question "挑战 2：干扰抑制"
     两部雷达相互干扰时，信号会是什么样？如何设计算法消除干扰？
 
+    ??? success "参考思路"
+        - **干扰形态**：不同斜率的交叉 Chirp 会在中频时域表现为短时宽带脉冲尖峰，进入 FFT 后抬高整个距离维底噪。
+        - **抑制手段**：时域瞬态置零/插值重构、短时傅里叶变换（STFT）门限滤波、或采用随机化 Chirp 起始时间/跳频（TDM/DDMA 编码）。
+
 ??? question "挑战 3：多目标追踪"
     在 Range-Doppler Map 上有 10 个峰值，如何关联帧与帧之间的目标？
+
+    ??? success "参考思路"
+        - 先通过 DBSCAN 将同一物体的多个散射点聚类为目标质心；
+        - 再用卡尔曼滤波预测下一帧位置，构建马氏距离（Mahalanobis Distance）代价矩阵，使用最近邻（GNN）或匈牙利算法完成最优数据关联。
 
 ---
 

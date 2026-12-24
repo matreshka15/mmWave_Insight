@@ -10,7 +10,27 @@
 !!! tip "学习目标"
     理解 FMCW 雷达的测距原理，观察 Chirp 信号和拍频的关系
 
-### 📊 交互式参数调整
+### 📊 交互式参数调整（实时计算 + Canvas 波形）
+
+<div class="mm-widget" data-mm-widget="fmcw">
+  <div class="mm-controls">
+    <div class="mm-ctrl"><label>起始频率 f₀ <span data-v="f0">77 GHz</span></label><input type="range" data-k="f0" min="76" max="81" step="1" value="77"></div>
+    <div class="mm-ctrl"><label>扫频带宽 B <span data-v="B">1.0 GHz</span></label><input type="range" data-k="B" min="0.5" max="4.0" step="0.1" value="1.0"></div>
+    <div class="mm-ctrl"><label>Chirp 时间 Tc <span data-v="Tc">60 μs</span></label><input type="range" data-k="Tc" min="20" max="120" step="5" value="60"></div>
+    <div class="mm-ctrl"><label>目标距离 R <span data-v="R">50 m</span></label><input type="range" data-k="R" min="5" max="200" step="1" value="50"></div>
+    <div class="mm-ctrl"><label>目标速度 v <span data-v="v">+15 m/s</span></label><input type="range" data-k="v" min="-40" max="40" step="1" value="15"></div>
+  </div>
+  <div class="mm-metrics">
+    <div class="mm-metric"><div class="mm-metric-k">调频斜率 S</div><div class="mm-metric-v" data-out="S">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">拍频 f_beat</div><div class="mm-metric-v" data-out="fbeat">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">距离分辨率 ΔR</div><div class="mm-metric-v" data-out="dR">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">多普勒频移 f_d</div><div class="mm-metric-v" data-out="fd">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">最大不模糊速度</div><div class="mm-metric-v" data-out="vmax">-</div></div>
+  </div>
+  <div class="mm-warn-box"></div>
+  <canvas class="mm-canvas" aria-label="FMCW Tx/Rx 频率-时间实时波形图"></canvas>
+</div>
+
 
 <div class="interactive-section" markdown>
 
@@ -41,13 +61,13 @@
     **步骤 3：计算拍频**
 
     $$
-    f_{beat} = S \tau = 10^{14} \times 3.33 \times 10^{-7} = 33.3 \text{ kHz}
+    f_{beat} = S \tau = 10^{14} \times 3.33 \times 10^{-7} = 33.3 \text{ MHz}
     $$
 
     **步骤 4：验证距离**
 
     $$
-    R = \frac{c \cdot f_{beat}}{2S} = \frac{3 \times 10^8 \times 33.3 \times 10^3}{2 \times 10^{14}} = 50 \text{ m} \quad \checkmark
+    R = \frac{c \cdot f_{beat}}{2S} = \frac{3 \times 10^8 \times 33.3 \times 10^6}{2 \times 10^{14}} = 50 \text{ m} \quad \checkmark
     $$
 
 ### 🎨 可视化频率-时间图
@@ -82,7 +102,28 @@ graph TD
 !!! tip "学习目标"
     直观理解各参数对雷达性能的影响，计算实际探测距离
 
-### 🔧 参数输入区
+### 🔧 参数输入区（实时 R_max 计算 + RCS 对比）
+
+<div class="mm-widget" data-mm-widget="radar-eq">
+  <div class="mm-presets">
+    <button type="button" data-preset-rcs="0.5">🚶 行人 (0.5 m²)</button>
+    <button type="button" data-preset-rcs="2.0">🚲 自行车 (2 m²)</button>
+    <button type="button" data-preset-rcs="10">🚗 轿车 (10 m²)</button>
+    <button type="button" data-preset-rcs="100">🚛 卡车 (100 m²)</button>
+  </div>
+  <div class="mm-controls">
+    <div class="mm-ctrl"><label>发射功率 Pt <span data-v="Pt">12 dBm</span></label><input type="range" data-k="Pt" min="0" max="20" step="1" value="12"></div>
+    <div class="mm-ctrl"><label>天线增益 G <span data-v="G">15 dBi</span></label><input type="range" data-k="G" min="5" max="25" step="1" value="15"></div>
+    <div class="mm-ctrl"><label>目标 RCS σ <span data-v="rcs">10.0 m²</span></label><input type="range" data-k="rcs" min="0.5" max="100" step="0.5" value="10"></div>
+    <div class="mm-ctrl"><label>接收灵敏度 Pr,min <span data-v="Prmin">-95 dBm</span></label><input type="range" data-k="Prmin" min="-110" max="-80" step="1" value="-95"></div>
+    <div class="mm-ctrl"><label>系统损耗 L <span data-v="L">6 dB</span></label><input type="range" data-k="L" min="2" max="12" step="1" value="6"></div>
+  </div>
+  <div class="mm-metrics">
+    <div class="mm-metric"><div class="mm-metric-k">最大探测距离 R_max（77 GHz）</div><div class="mm-metric-v" data-out="rmax">-</div></div>
+  </div>
+  <canvas class="mm-canvas" aria-label="不同 RCS 目标最大探测距离对比图"></canvas>
+</div>
+
 
 <div class="calculator-section" markdown>
 
@@ -160,7 +201,22 @@ graph LR
 !!! tip "学习目标"
     体验多普勒频移，理解速度测量原理
 
-### 🚗 场景设置
+### 🚗 场景设置（实时多普勒频移与速度分辨率）
+
+<div class="mm-widget" data-mm-widget="doppler">
+  <div class="mm-controls">
+    <div class="mm-ctrl"><label>工作频率 f₀ <span data-v="f0">77 GHz</span></label><input type="range" data-k="f0" min="24" max="81" step="1" value="77"></div>
+    <div class="mm-ctrl"><label>目标径向速度 v <span data-v="v">+30 m/s</span></label><input type="range" data-k="v" min="-50" max="50" step="1" value="30"></div>
+    <div class="mm-ctrl"><label>相干积累帧长 Tf <span data-v="Tf">20 ms</span></label><input type="range" data-k="Tf" min="5" max="100" step="5" value="20"></div>
+  </div>
+  <div class="mm-metrics">
+    <div class="mm-metric"><div class="mm-metric-k">雷达波长 λ</div><div class="mm-metric-v" data-out="lam">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">多普勒频移 f_d</div><div class="mm-metric-v" data-out="fd">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">运动方向判定</div><div class="mm-metric-v" data-out="dir">-</div></div>
+    <div class="mm-metric"><div class="mm-metric-k">速度分辨率 Δv</div><div class="mm-metric-v" data-out="dv">-</div></div>
+  </div>
+</div>
+
 
 <div class="doppler-section" markdown>
 

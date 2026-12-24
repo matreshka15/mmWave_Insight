@@ -111,6 +111,7 @@ extra_javascript:
   - javascripts/page-loader.js
   - javascripts/mathjax.js
   - javascripts/mermaid-init.js
+  - javascripts/playground.js
 
 # Page tree
 nav:
