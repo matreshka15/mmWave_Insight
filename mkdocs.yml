@@ -9,7 +9,7 @@ repo_url: https://github.com/matreshka15/mmWave_Insight
 edit_uri: edit/main/docs/
 
 # Copyright
-copyright: Copyright &copy; 2025 matreshka15 | mmWave Insight
+copyright: Copyright &copy; 2025-2026 matreshka15 | mmWave Insight
 
 # Configuration
 theme:
@@ -110,7 +110,6 @@ extra_css:
 extra_javascript:
   - javascripts/page-loader.js
   - javascripts/mathjax.js
-  - javascripts/libs/polyfill.min.js
   - javascripts/mermaid-init.js
 
 # Page tree

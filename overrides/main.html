@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{# ===== 注入 Head：加载动画内联样式 + 字体回退 ===== #}
+{# ===== 注入 Head：加载动画内联样式 + 本地系统字体回退 ===== #}
 {% block extrahead %}
   {{ super() }}
   <style>
-    /* ---- 系统字体栈（消除 Google Fonts CDN 依赖） ---- */
+    /* ---- 系统字体栈（彻底消除 Google Fonts CDN 依赖） ---- */
     :root {
       --md-text-font: "Noto Sans SC", "Source Han Sans CN", "PingFang SC",
         "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
@@ -13,7 +13,7 @@
         "Source Code Pro", ui-monospace, "Courier New", monospace;
     }
 
-    /* ---- 页面加载遮罩 ---- */
+    /* ---- 仅首屏加载遮罩 ---- */
     #mm-loader {
       position: fixed;
       inset: 0;
@@ -22,11 +22,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     #mm-loader.mm-out {
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
     }
     .mm-l {
       text-align: center;
@@ -66,20 +67,34 @@
       0%   { transform: translateX(-120%); }
       100% { transform: translateX(280%); }
     }
+    @media (prefers-reduced-motion: reduce) {
+      #mm-loader,
+      .mm-l-icon,
+      .mm-l-prog,
+      .md-typeset img[loading="lazy"] {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
 
     /* ---- 图片懒加载过渡 ---- */
     .md-typeset img[loading="lazy"] {
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
     }
     .md-typeset img[loading="lazy"].mm-img-loaded {
       opacity: 1;
     }
   </style>
+  <noscript>
+    <style>
+      #mm-loader { display: none !important; }
+      .md-typeset img[loading="lazy"] { opacity: 1 !important; }
+    </style>
+  </noscript>
 {% endblock %}
 
-{# ===== 注入 Body 开头：加载遮罩 DOM ===== #}
-{# 使用 content block 的 super() 包裹，确保无论 announce 配置如何都能渲染 #}
+{# ===== 注入 Body 开头：首屏加载遮罩（SPA 后续切页跳过） ===== #}
 {% block content %}
   <div id="mm-loader" role="status" aria-live="polite" aria-label="页面加载中">
     <div class="mm-l">
@@ -88,5 +103,15 @@
       <div class="mm-l-text">mmWave Insight &nbsp;·&nbsp; 加载中…</div>
     </div>
   </div>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem("mm_loader_seen") === "1") {
+          var el = document.getElementById("mm-loader");
+          if (el) el.remove();
+        }
+      } catch (e) {}
+    })();
+  </script>
   {{ super() }}
 {% endblock %}
