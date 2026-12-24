@@ -15,6 +15,8 @@
 
 ## 🎯 1. 为什么需要 MIMO？
 
+![双接收天线测角几何示意](../images/signal-processing/twoRX.png){ loading=lazy }
+
 单发单收（SISO）雷达无法测角。SIMO（单发多收）可通过接收阵列测角，角度分辨率受限于接收天线数 $N_{\text{RX}}$：
 
 $$
@@ -33,6 +35,8 @@ $$
 ---
 
 ## 🔁 2. 波形正交复用方式
+
+![多接收天线相位差与角度估计几何原理](../images/signal-processing/angleest.png){ loading=lazy }
 
 === "TDM-MIMO（时分）"
     各 TX **按时间轮流发射**，接收端通过 Chirp 索引区分 TX。

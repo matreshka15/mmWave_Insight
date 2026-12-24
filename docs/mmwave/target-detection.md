@@ -60,6 +60,8 @@ graph TD
 
 ### CA-CFAR 回顾
 
+![CFAR 检测窗口与门限分析示意](../images/target-detection/analysis.png){ loading=lazy }
+
 !!! info "单元平均 CFAR（Cell-Averaging CFAR）"
     **基本原理**：使用周围单元的平均值估计噪声电平
 
@@ -461,6 +463,8 @@ graph TD
     $$
 
 ### FFT-Based DOA
+
+![角度估计与 Angle-FFT 处理示意](../images/signal-processing/angleFFT.png){ loading=lazy }
 
 !!! info "基于 FFT 的角度估计"
     **原理**：对虚拟天线阵列进行 FFT，直接得到角度谱

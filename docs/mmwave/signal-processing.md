@@ -67,6 +67,8 @@
 
 ### 🎯 基本原理
 
+![毫米波雷达发射与接收信号链路](../images/signal-processing/TXRX.png){ loading=lazy }
+
 Range FFT 对每个 chirp 的采样数据进行快速傅里叶变换，将拍频信号转换为距离信息。
 
 ```mermaid
@@ -167,6 +169,8 @@ $$
 ## 🎯 二维 FFT：距离-速度处理（2D-FFT）
 
 ### 原理概述
+
+![中频信号相位与相邻 Chirp 相位差示意](../images/signal-processing/deltaphase.png){ loading=lazy }
 
 二维 FFT 是 FMCW 雷达信号处理的核心，它对多个 chirp 形成的数据矩阵进行两次 FFT 变换：
 
@@ -451,6 +455,8 @@ $$
 ## 🔊 噪声与干扰抑制
 
 ### 噪声来源
+
+![中频信号灵敏度与噪声分析](../images/signal-processing/IFsensitivity.png){ loading=lazy }
 
 !!! warning "雷达系统中的噪声"
     === "📡 热噪声"
